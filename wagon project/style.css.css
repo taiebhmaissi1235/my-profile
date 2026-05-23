@@ -1,0 +1,249 @@
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0d0d0d;
+  --surface: #181818;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --cream: #f5e6c8;
+  --dark-sq: #4a3728;
+  --light-sq: #d9b87a;
+  --highlight: rgba(255, 220, 80, 0.45);
+  --legal: rgba(50, 200, 100, 0.35);
+  --check: rgba(220, 50, 50, 0.55);
+  --radius: 6px;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, #1a1200 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, #0a1a0a 0%, transparent 60%);
+}
+
+/* ── Title ──────────────────────────────────────────────────────────────── */
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(201, 168, 76, 0.4);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ── Status ─────────────────────────────────────────────────────────────── */
+#status {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  min-height: 1.4em;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* ── Board Wrapper ──────────────────────────────────────────────────────── */
+#board-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Coordinates ────────────────────────────────────────────────────────── */
+.coord-col,
+.coord-row {
+  display: flex;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  color: #665533;
+  letter-spacing: 0.05em;
+}
+
+.coord-col {
+  flex-direction: column;
+  justify-content: space-around;
+  height: calc(8 * 62px);
+  padding: 0 6px;
+}
+
+.coord-row {
+  flex-direction: row;
+  justify-content: space-around;
+  width: calc(8 * 62px);
+  padding: 4px 0;
+}
+
+/* ── Board Grid ─────────────────────────────────────────────────────────── */
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 62px);
+  grid-template-rows: repeat(8, 62px);
+  border: 3px solid var(--gold);
+  box-shadow:
+    0 0 40px rgba(201, 168, 76, 0.2),
+    0 8px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Squares ────────────────────────────────────────────────────────────── */
+.sq {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: filter 0.1s;
+  font-size: 38px;
+  line-height: 1;
+  user-select: none;
+}
+
+.sq.light { background: var(--light-sq); }
+.sq.dark  { background: var(--dark-sq); }
+
+.sq.selected {
+  background: var(--highlight) !important;
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+.sq.legal::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--legal);
+  border: 2px solid rgba(50, 200, 100, 0.6);
+  pointer-events: none;
+}
+
+.sq.legal.occupied::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  border: 3px solid rgba(50, 200, 100, 0.7);
+}
+
+.sq.in-check {
+  background: var(--check) !important;
+}
+
+.sq:hover {
+  filter: brightness(1.15);
+}
+
+/* ── Pieces ─────────────────────────────────────────────────────────────── */
+.piece {
+  pointer-events: none;
+  transition: transform 0.12s;
+}
+
+.sq:hover .piece {
+  transform: scale(1.08);
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+#controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+button {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  padding: 9px 22px;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background: var(--gold);
+  color: #111;
+  box-shadow: 0 0 16px rgba(201, 168, 76, 0.4);
+}
+
+/* ── Captured Pieces ────────────────────────────────────────────────────── */
+#captured {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: #888;
+  letter-spacing: 0.05em;
+}
+
+#captured span {
+  font-size: 1.1rem;
+}
+
+/* ── Modal ──────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(201, 168, 76, 0.25);
+}
+
+.modal h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.modal p {
+  color: #aaa;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
